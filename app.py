@@ -84,22 +84,8 @@ with st.expander("➕ Add a new item", expanded=True):
 st.subheader("Your items")
 
 
-if not items:
-    st.info("No items yet. Add your first quiz, assignment, project, or presentation above.")
-else:
-    table_rows = [
-        {
-            "ID": item["id"],
-            "Type": item["item_type"],
-            "Title": item["title"],
-            "Subject": item["subject"],
-            "Deadline": item["deadline_text"],
-            "Time left": item["time_left"],
-            "Status": item["status"],
-            "Urgency": item["urgency"],
-        }
-        for item in items
-    ]
+
+
     df = pd.DataFrame(table_rows)
 
     # Color each whole row by its urgency (red, orange, yellow, green, grey).
