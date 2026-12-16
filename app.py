@@ -66,7 +66,7 @@ if "flash" in st.session_state:
 with st.expander("➕ Add a new item", expanded=True):
     with st.form("add_form", clear_on_submit=True):
         col1, col2 = st.columns(2)
-        new_type = col1.selectbox("Type", db.ITEM_TYPES)
+        
         new_title = col1.text_input("Title", placeholder="e.g. Chapter 4 quiz")
         new_subject = col2.text_input("Subject", placeholder="e.g. Math")
         new_date = col2.date_input("Deadline date")
