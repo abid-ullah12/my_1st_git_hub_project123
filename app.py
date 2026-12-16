@@ -1,17 +1,30 @@
-%%writefile app.py
-"""app.py: CampusGuide main page (Step 3: academic tracker).
+"""app.py: CampusGuide main page for local, Colab, and Streamlit Cloud.
 
-The page only handles display and button clicks. Saving and reading data goes
-through db.py, and deadline colors come from utils.py.
+The Groq key is read in this order:
+1. Streamlit Secrets (Streamlit Community Cloud, or .streamlit/secrets.toml locally)
+2. The GROQ_API_KEY environment variable (Colab or your own computer)
+
+The key is never written in this file.
 """
+import os
+
 import pandas as pd
 import streamlit as st
 
 import db
 import utils
 
-st.set_page_config(page_title="CampusGuide", page_icon="🎓", layout="wide")
-db.init_db()  # creates the tables the first time the app runs
+# The Groq model name lives in one place so it is easy to change later.
+GROQ_MODEL = "llama-3.3-70b-versatile"
+
+
+def get_groq_key() -> str | None:
+    """Return the Groq API key from Streamlit Secrets or the environment, or None if missing."""
+    try:
+        key = st.secrets.get("GROQ_API_KEY")  # no error if the secrets file does not exist
+    except Exception:
+        key = None
+    return key or os.environ.get("GROQ_API_KEY")
 
 
 def combine_date_time(day, clock) -> str:
@@ -30,6 +43,18 @@ def flash(message: str) -> None:
     st.session_state["flash"] = message
     st.rerun()
 
+
+# ---------- Page setup ----------
+st.set_page_config(page_title="CampusGuide", page_icon="🎓", layout="wide")
+db.init_db()  # creates the tables the first time the app runs
+
+with st.sidebar:
+    st.header("Settings")
+    if get_groq_key():
+        st.success("Groq key found. AI features are ready.")
+    else:
+        st.warning("No GROQ_API_KEY set. AI features stay off until you add one.")
+    st.caption(f"Groq model: {GROQ_MODEL}")
 
 st.title("🎓 CampusGuide")
 st.header("Academic Tracker")
