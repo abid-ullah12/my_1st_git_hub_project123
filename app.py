@@ -82,7 +82,7 @@ with st.expander("➕ Add a new item", expanded=True):
 
 # ---------- 2. Show all items with color labels ----------
 st.subheader("Your items")
-items = utils.enrich_items(db.list_items())
+
 
 if not items:
     st.info("No items yet. Add your first quiz, assignment, project, or presentation above.")
