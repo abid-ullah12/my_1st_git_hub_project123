@@ -11,8 +11,7 @@ import os
 import pandas as pd
 import streamlit as st
 
-import db
-import utils
+
 
 # The Groq model name lives in one place so it is easy to change later.
 GROQ_MODEL = "llama-3.3-70b-versatile"
