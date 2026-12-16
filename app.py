@@ -45,7 +45,7 @@ def flash(message: str) -> None:
 
 # ---------- Page setup ----------
 st.set_page_config(page_title="CampusGuide", page_icon="🎓", layout="wide")
-db.init_db()  # creates the tables the first time the app runs
+
 
 with st.sidebar:
     st.header("Settings")
